@@ -26,6 +26,29 @@ The chain repo must be checked out at `../sparkdream`, or point `CHAIN_DOCS_DIR`
 | `CHAIN_REPO_URL` | _(unset)_ | Public base URL of the chain repo's files. When set, links into the chain source point there. Unset, they are shown as plain paths. |
 | `DOCS_SITE_URL` | _(unset)_ | Public address of this site, for canonical links and the sitemap. |
 
+## Docker image
+
+The image is the built site behind nginx on port 80. It carries no settings at run time: everything is fixed when it is built.
+
+```bash
+# From a release of the chain repo (cloned during the build)
+docker build -t sparkdreamnft/docs:v1.1.1 --build-arg CHAIN_REF=v1.1.1 .
+
+# From a local checkout of the chain repo
+docker build -t sparkdream-docs:local --build-context chain=../sparkdream .
+
+docker run --rm -p 8080:80 sparkdream-docs:local   # http://localhost:8080
+```
+
+| Build argument | Default | Description |
+|---|---|---|
+| `CHAIN_REF` | `main` | Tag or branch of the chain repo whose docs are published. Use a release tag for a published image. |
+| `CHAIN_REPO_GIT` | the chain repo on GitHub | Where the chain repo is cloned from. |
+| `CHAIN_REPO_URL` | _(unset)_ | As above. |
+| `DOCS_SITE_URL` | _(unset)_ | As above. |
+
+Docker caches the clone, so a second build of the same branch reuses the first one's docs. Add `--no-cache-filter chain` to fetch the branch again.
+
 ## Adding a chain doc
 
 Add the file name to `PAGES` in `scripts/sync-chain-docs.mjs` with its section and order. Files named `x-<module>-spec.md` are picked up automatically.
