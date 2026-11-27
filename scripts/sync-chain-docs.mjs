@@ -25,6 +25,7 @@ const PAGES = {
   "multisig-accounts.md": ["operators", "multisig-accounts", 3],
   "content-scanning.md": ["operators", "content-scanning", 4],
   "rebuild-from-arweave.md": ["operators", "rebuild-from-arweave", 5],
+  "run-an-archiver.md": ["operators", "run-an-archiver", 6],
 
   "architecture.md": ["concepts", "architecture", 1],
   "tokenomics.md": ["concepts", "tokenomics", 2],
