@@ -32,7 +32,7 @@ The image is the built site behind nginx on port 80. It carries no settings at r
 
 ```bash
 # From a release of the chain repo (cloned during the build)
-docker build -t sparkdreamnft/docs:v1.1.1 --build-arg CHAIN_REF=v1.1.1 .
+docker build -t sparkdreamnft/docs:v1.0.0 --build-arg CHAIN_REF=v1.1.1 .
 
 # From a local checkout of the chain repo
 docker build -t sparkdream-docs:local --build-context chain=../sparkdream .
@@ -45,7 +45,9 @@ docker run --rm -p 8080:80 sparkdream-docs:local   # http://localhost:8080
 | `CHAIN_REF` | `main` | Tag or branch of the chain repo whose docs are published. Use a release tag for a published image. |
 | `CHAIN_REPO_GIT` | the chain repo on GitHub | Where the chain repo is cloned from. |
 | `CHAIN_REPO_URL` | _(unset)_ | As above. |
-| `DOCS_SITE_URL` | _(unset)_ | As above. |
+| `DOCS_SITE_URL` | `https://docs.sparkdream.io` | Public address of the site, for canonical links and the sitemap. |
+
+The image is versioned on its own, by `version` in `package.json`, not with the chain: one docs version is built from one chain release's docs.
 
 Docker caches the clone, so a second build of the same branch reuses the first one's docs. Add `--no-cache-filter chain` to fetch the branch again.
 

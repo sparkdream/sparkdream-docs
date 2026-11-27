@@ -1,6 +1,8 @@
 # The docs site as a static bundle behind nginx on port 80.
 #
-#   docker build -t sparkdreamnft/docs:v1.1.1 --build-arg CHAIN_REF=v1.1.1 .
+#   docker build -t sparkdreamnft/docs:v1.0.0 --build-arg CHAIN_REF=v1.1.1 .
+#
+# The image is versioned on its own (package.json), not with the chain.
 #
 # Build arguments:
 #   CHAIN_REF        tag or branch of the chain repo whose docs/ the site
@@ -11,7 +13,7 @@
 #                    the source (e.g. https://example.org/sparkdream/blob/v1.1.1).
 #                    Empty: those links are shown as plain paths.
 #   DOCS_SITE_URL    public address of the site, for canonical links and the
-#                    sitemap. Empty: no sitemap.
+#                    sitemap (default: https://docs.sparkdream.io)
 #
 # To build from a local checkout of the chain repo instead of cloning, name it
 # as the "chain" build context. It replaces the first stage:
@@ -34,7 +36,7 @@ RUN npm ci
 COPY . .
 COPY --from=chain /docs /chain-docs
 ARG CHAIN_REPO_URL=
-ARG DOCS_SITE_URL=
+ARG DOCS_SITE_URL=https://docs.sparkdream.io
 RUN CHAIN_DOCS_DIR=/chain-docs npm run build
 
 FROM nginx:1.29-alpine
