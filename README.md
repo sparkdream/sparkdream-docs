@@ -32,7 +32,9 @@ The image is the built site behind nginx on port 80. It carries no settings at r
 
 ```bash
 # From a release of the chain repo (cloned during the build)
-docker build -t sparkdreamnft/docs:v1.0.0 --build-arg CHAIN_REF=v1.1.1 .
+docker build -t sparkdreamnft/docs:v1.0.0 \
+  --build-arg CHAIN_REF=v1.1.1 \
+  --build-arg CHAIN_REPO_URL=https://github.com/sparkdream/sparkdream/blob/v1.1.1 .
 
 # From a local checkout of the chain repo
 docker build -t sparkdream-docs:local --build-context chain=../sparkdream .

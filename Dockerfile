@@ -1,6 +1,8 @@
 # The docs site as a static bundle behind nginx on port 80.
 #
-#   docker build -t sparkdreamnft/docs:v1.0.0 --build-arg CHAIN_REF=v1.1.1 .
+#   docker build -t sparkdreamnft/docs:v1.0.0 \
+#     --build-arg CHAIN_REF=v1.1.1 \
+#     --build-arg CHAIN_REPO_URL=https://github.com/sparkdream/sparkdream/blob/v1.1.1 .
 #
 # The image is versioned on its own (package.json), not with the chain.
 #
@@ -10,7 +12,7 @@
 #                    published image, so the pages describe released code.
 #   CHAIN_REPO_GIT   where to clone the chain repo from
 #   CHAIN_REPO_URL   public base URL of the chain repo's files, for links into
-#                    the source (e.g. https://example.org/sparkdream/blob/v1.1.1).
+#                    the source (the chain repo's /blob/<ref> address on GitHub).
 #                    Empty: those links are shown as plain paths.
 #   DOCS_SITE_URL    public address of the site, for canonical links and the
 #                    sitemap (default: https://docs.sparkdream.io)

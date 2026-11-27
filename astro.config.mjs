@@ -8,7 +8,7 @@ export default defineConfig({
     starlight({
       title: "Spark Dream Docs",
       logo: { src: "./src/assets/logo.svg", alt: "" },
-      favicon: "/favicon.svg",
+      favicon: "/favicon.ico",
       customCss: ["./src/styles/theme.css"],
       // Chain specs are long: show deeper headings in the page outline.
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
