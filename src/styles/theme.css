@@ -1,0 +1,47 @@
+/* Matches the Spark Dream app: black ground, violet accent, Geist type. */
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --sl-font: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --sl-color-accent-low: #1e1f4d;
+  --sl-color-accent: #6366f1;
+  --sl-color-accent-high: #c7c8ff;
+
+  --sl-color-white: #f4f4f8;
+  --sl-color-gray-1: #e4e4ec;
+  --sl-color-gray-2: #b8b8c4;
+  --sl-color-gray-3: #7a7a8a;
+  --sl-color-gray-4: #55556a;
+  --sl-color-gray-5: #2e2e3d;
+  --sl-color-gray-6: #13131c;
+  --sl-color-black: #000000;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dcdcff;
+  --sl-color-accent: #4f52e0;
+  --sl-color-accent-high: #26277a;
+
+  --sl-color-white: #08080a;
+  --sl-color-gray-1: #181823;
+  --sl-color-gray-2: #2e2e3d;
+  --sl-color-gray-3: #55556a;
+  --sl-color-gray-4: #7a7a8a;
+  --sl-color-gray-5: #b8b8c4;
+  --sl-color-gray-6: #ececf2;
+  --sl-color-gray-7: #f6f6fa;
+  --sl-color-black: #ffffff;
+}

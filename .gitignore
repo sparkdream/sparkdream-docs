@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+
+# Copied from the chain repo's docs/ by scripts/sync-chain-docs.mjs
+src/content/docs/operators/
+src/content/docs/concepts/
+src/content/docs/modules/

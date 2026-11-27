@@ -1,0 +1,39 @@
+---
+title: Spark Dream documentation
+description: Guides for using the Spark Dream app and for running the chain.
+template: splash
+hero:
+  tagline: Guides for using the Spark Dream app and for running the chain behind it.
+  actions:
+    - text: Connect your wallet
+      link: /user-guide/connect-wallet/
+      icon: right-arrow
+    - text: Operator docs
+      link: /operators/chain-upgrades/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="User guide" icon="open-book">
+    Set up a wallet, connect it to the app and start taking part.
+
+    <LinkCard title="Connect your wallet" href="/user-guide/connect-wallet/" />
+  </Card>
+  <Card title="Operators" icon="setting">
+    Upgrades, security, shared accounts and recovery, for people who run nodes and services.
+
+    <LinkCard title="Chain upgrades" href="/operators/chain-upgrades/" />
+  </Card>
+  <Card title="Concepts" icon="information">
+    How the chain is governed, how its tokens work and what the app does on your behalf.
+
+    <LinkCard title="Architecture" href="/concepts/architecture/" />
+  </Card>
+  <Card title="Module specs" icon="document">
+    The technical specification of each chain module.
+
+    <LinkCard title="x/blog" href="/modules/blog/" />
+  </Card>
+</CardGrid>
